@@ -9,9 +9,17 @@ JOKE = (
 )
 
 
+def validate(joke: str) -> str:
+    """Return the joke unchanged once it satisfies the one-line gate."""
+    if not 1 <= len(joke) <= 240:
+        raise ValueError("entry must be 1-240 characters")
+    if "\n" in joke or joke != joke.strip():
+        raise ValueError("entry must be one trimmed line")
+    return joke
+
+
 def main() -> None:
-    assert 1 <= len(JOKE) <= 240
-    assert "\n" not in JOKE
+    validate(JOKE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(JOKE)
